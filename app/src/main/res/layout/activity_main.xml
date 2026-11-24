@@ -2,11 +2,32 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/gradient"
-    tools:context=".MainActivity">
+    tools:context="com.eramiro.first.Login">
+
+
+    <!--    android:src="@drawable/girl"-->
+
+
+    <ImageView
+        android:id="@+id/girl"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+    <!--    android:src="@drawable/girl"-->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.7"
+        android:background="@drawable/gradient">
+
+    </View>
 
     <ImageView
         android:id="@+id/logo"
@@ -14,75 +35,94 @@
         android:layout_height="80dp"
         android:layout_marginTop="48dp"
         android:src="@drawable/ic_thunder"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:layout_constraintStart_toEndOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til1"
-        android:layout_width="250dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
         app:layout_constraintEnd_toEndOf="@id/guideline3"
         app:layout_constraintStart_toStartOf="@id/guideline2"
-        app:layout_constraintBottom_toBottomOf="@id/logo"
+        app:layout_constraintTop_toBottomOf="@id/logo"
         app:startIconDrawable="@drawable/usericon">
 
         <EditText
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:alpha="0.5"
+            android:alpha="0.6"
             android:background="@color/white"
-            android:hint="Username"></EditText>
+            android:hint="@string/username"></EditText>
 
     </com.google.android.material.textfield.TextInputLayout>
 
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til2"
-        android:layout_width="250dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="@id/guideline3"
         app:layout_constraintStart_toStartOf="@id/guideline2"
-        app:layout_constraintBottom_toBottomOf="@id/til1"
+        app:layout_constraintTop_toBottomOf="@id/til1"
         app:passwordToggleEnabled="true"
         app:startIconDrawable="@drawable/keyicon">
 
         <EditText
+
             android:id="@+id/password"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:alpha="0.6"
             android:background="@color/white"
             android:hint="Password"
-            android:
-            ></EditText>
+            android:inputType="textPassword"
+            android:maxLines="1"
+
+            />
+
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Button"
-        tools:layout_editor_absoluteX="160dp"
-        tools:layout_editor_absoluteY="293dp" />
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        style="@style/buttonflat"
+        android:onClick="openMain"
+        android:text="@string/login"
+        android:textColor="@color/fucsia_700"
+        app:layout_constraintEnd_toEndOf="@id/guideline3"
+        app:layout_constraintStart_toStartOf="@id/guideline2"
+        app:layout_constraintTop_toBottomOf="@id/til2" />
 
     <Button
-        android:id="@+id/button2"
+        android:id="@+id/buttoninverse"
+        style="@style/buttonoutlined"
+        android:layout_height="60dp"
+        android:onClick="openSignup"
+        android:text="@string/signup"
+        app:layout_constraintEnd_toEndOf="@id/guideline3"
+        app:layout_constraintStart_toStartOf="@id/guideline2"
+        app:layout_constraintTop_toBottomOf="@id/button" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Button"
-        tools:layout_editor_absoluteX="160dp"
-        tools:layout_editor_absoluteY="293dp" />
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.80" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
